@@ -121,3 +121,13 @@ Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`) — NEVER
 #print axioms PatternPoset.family_largestRank
 #print axioms PatternPoset.family_exact_deficiency
 #print axioms PatternPoset.family_not_sperner
+
+-- Strongly Sperner property and refutation of both parts of Question 9.5 (StronglySperner.lean)
+#print axioms PatternPoset.sum_rankLevel_le_largestKRankSum
+#print axioms PatternPoset.largestKRankSum_one
+#print axioms PatternPoset.isKSperner_one_iff_isSperner
+#print axioms PatternPoset.IsStronglySperner.isSperner
+#print axioms PatternPoset.not_stronglySperner_of_not_sperner
+#print axioms PatternPoset.not_stronglySperner_interval7
+#print axioms PatternPoset.mcnamara_steingrimsson_Q9_5_strongly_sperner_false
+#print axioms PatternPoset.family_not_stronglySperner

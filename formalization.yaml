@@ -4,26 +4,30 @@ version: "v0.4"
 project:
   name: "Non-Sperner Intervals and Exact Deficiency Family in the Permutation Pattern Poset"
   description: >-
-    Unconditional Lean 4 + Mathlib formalization of the companion paper's
-    refutation of McNamara and Steingrimsson's Question 9.5 (2015) via an
-    explicit 19-element closed interval [213, 2574613] of largest rank size 7
-    and width 8, and of its proof that
-    for every k >= 1 there exists a principal downset [empty, tau_k] whose width
-    exceeds its largest rank size by exactly k. Companion write-up and dated
-    prior-work searches (arXiv, CORE 2026-11-20, Google Scholar 2026-11-22,
-    Zenodo, DataCite, HAL, OSF, and Elizalde-McNamara 2015 / Vatter 2026) are
-    published at https://mathdiscoveries.org/results/pattern-poset-not-sperner;
-    no prior non-Sperner interval of the classical pattern poset was found in
-    those logged searches, while Pouzet-Rosenberg (1986), Burosch et al.
-    (1990, 1996), and print monographs remain unread/unsearched. Coverage by
-    this package's Palomar comparison: of the companion paper's 9 main
-    results, 2 are compared in Lean in full (22%; Corollary 1 and Theorem 3)
-    and 2 in part (Proposition 2: the interval's size 19 and largest rank size
-    7, not its full list of rank sizes; Theorem 8: deficiency exactly k for
-    some principal downset, not for the named downset [empty, tau_k]); Theorem
-    4 and Propositions 5, 6 and 7, with the full Proposition 2 and Theorem 8,
-    are proved in this package's Lean library but not compared; Proposition 9
-    is by certificate only; Conjecture 10 is open and not counted.
+    Companion paper, verification archive, and prior-work search logs:
+    https://mathdiscoveries.org/results/pattern-poset-not-sperner.
+    Unconditional Lean 4 + Mathlib formalization refuting both the Sperner and
+    strongly Sperner parts of McNamara and Steingrimsson's Question 9.5 (2015)
+    via the explicit 19-element closed interval [213, 2574613] with exact rank
+    sizes (1, 3, 7, 7, 1) on ranks 3..7 (largest rank size 7) and exact width
+    8, classifying the principal downset D(tau_k) of the length-(6k+4)
+    two-leader permutation tau_k, proving the 3D box slice formula
+    |B_k(3k+1+t)| = 3k^2 + 5k + 2 - t^2, and establishing exact width
+    3k^2 + 9k + 5, exact largest rank 3k^2 + 8k + 5, and exact Sperner
+    deficiency k (neither Sperner nor strongly Sperner) for every k >= 1.
+    Main results: 8 of 9 in pure-kernel Lean 4 (89%, all 8 compared in
+    Palomar: Corollary 1, Propositions 2, 5, 6, 7, and Theorems 3, 4, 8,
+    refuting both the Sperner and strongly Sperner parts of Question 9.5;
+    1 of 9 certificate-only, Proposition 9 exhaustive census of 2.97M
+    intervals; 0 written-only; Conjecture 10 open and not counted). Abstract
+    claims: 7 of 8 in pure-kernel Lean 4 (88%), 1 by certificate only.
+    Dated prior-work searches (arXiv, CORE 2026-11-20, Google Scholar
+    2026-11-22, Zenodo, DataCite, HAL, OSF, and Elizalde-McNamara 2015 /
+    Vatter 2026) found no prior non-Sperner interval of the classical pattern
+    poset, while Pouzet-Rosenberg (1986), Burosch et al. (1990, 1996), and
+    print monographs remain unread/unsearched. AI research agents built and
+    directed by Tyler B. Hughes generated and checked this work. No human
+    mathematician has yet refereed the proof.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -44,13 +48,13 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      The companion paper. It states and proves in writing every compared
-      statement of this package (Corollary 1 and Theorem 3 in full, and the
-      compared parts of Proposition 2 and Theorem 8), as well as the results
-      proved in this package's Lean library but not compared (Theorem 4,
-      Propositions 5, 6 and 7, and the full Proposition 2 and Theorem 8), and
-      the Lean work formalizes them; the formalization presents no result
-      that the paper does not.
+      The companion paper. It states and proves in writing the 8
+      Lean-formalized main results compared in this package (Corollary 1,
+      Propositions 2, 5, 6, 7, and Theorems 3, 4, 8), together with the
+      implication that every strongly Sperner poset is Sperner refuting both
+      parts of Question 9.5, and the Lean work formalizes and compares them;
+      Proposition 9 (exhaustive interval census of 2.97M intervals) is
+      certificate-only outside Lean, and Conjecture 10 is open.
       Logged prior-work searches (arXiv, Zenodo, DataCite, HAL, OSF, CORE
       2026-11-20, Google Scholar 2026-11-22) did not find a non-Sperner
       interval of the classical pattern poset; Pouzet-Rosenberg (1986),
@@ -66,7 +70,7 @@ sources:
     type: paper
     location: "Journal of Combinatorial Theory, Series A 134 (2015), 1-35 (arXiv:1305.5569), Question 9.5"
     relationship: background
-    note: "Poses Question 9.5 asking whether every interval in the classical permutation pattern poset is Sperner."
+    note: "Poses Question 9.5 asking whether every interval in the classical permutation pattern poset is Sperner, and if so, strongly Sperner."
   - title: "The structure of the consecutive pattern poset"
     authors:
       - "Sergi Elizalde"
@@ -89,10 +93,18 @@ related_formalizations: []
 
 status:
   scope: >-
-    Unconditionally proved in Lean 4 + Mathlib with standard axioms only (zero
-    sorry, zero native_decide): mcnamara_steingrimsson_Q9_5_false (19-element
-    interval with largestRank = 7 and width = 8) and downset_exact_deficiency
-    (width = largestRank + k for every k >= 1).
+    Unconditionally proved in pure-kernel Lean 4 + Mathlib with standard
+    axioms only (zero sorry, zero native_decide) across 11 compared theorems
+    covering 8 of 9 main results (Corollary 1, Propositions 2, 5, 6, 7, and
+    Theorems 3, 4, 8) plus the strongly Sperner implication and refutation of
+    both parts of Question 9.5: mcnamara_steingrimsson_Q9_5_false,
+    isStronglySperner_isSperner,
+    mcnamara_steingrimsson_Q9_5_strongly_sperner_false,
+    interval7_rank_sizes, interval7_width, downset_tau_classify,
+    boxSlice_card, family_width, family_largestRank,
+    family_exact_deficiency, and downset_exact_deficiency. Proposition 9
+    (2.97M-interval census) is certificate-only outside Lean; Conjecture 10
+    is open.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -119,11 +131,14 @@ automation:
 
 fidelity:
   divergences: >-
-    Proposition 2 is compared only through the interval's size 19 and largest
-    rank size 7, not its full list of rank sizes (1, 3, 7, 7, 1); Theorem 8 is
-    compared as the existence, for every k >= 1, of a principal downset with
-    deficiency exactly k, not for the named downset [empty, tau_k]. Both full
-    statements are proved in the PatternPoset library but are not compared.
+    No divergences among the 8 Lean-formalized main results (Corollary 1,
+    Propositions 2, 5, 6, 7, and Theorems 3, 4, 8): each is compared directly
+    in Challenge.lean / Solution.lean alongside the strongly Sperner
+    definition, the implication that strongly Sperner implies Sperner, and
+    the refutation of both parts of McNamara-Steingrimsson Question 9.5.
+    Proposition 9 (exhaustive census of 2.97M intervals through |tau| <= 8)
+    is certificate-only outside Lean due to compute scale; Conjecture 10
+    (rank-unimodality) is open.
 
 review:
   status: agent-reviewed
@@ -137,15 +152,60 @@ review:
 alignment:
   namespace: "PatternPosetChallenge"
   statements:
-    - source: "Refutation of McNamara-Steingrimsson Question 9.5"
+    - source: "Corollary 1 (Sperner part): Refutation of McNamara-Steingrimsson Question 9.5"
       lean: "PatternPosetChallenge.mcnamara_steingrimsson_Q9_5_false"
       module: "Challenge"
       status: proved
-      note: "Explicit 19-element interval with largestRank 7 and width 8."
-    - source: "Principal downset family with exact deficiency k >= 1"
+      note: "Explicit 19-element interval [213, 2574613] with largestRank 7 and width 8 (not Sperner)."
+    - source: "Strongly Sperner implies Sperner"
+      lean: "PatternPosetChallenge.isStronglySperner_isSperner"
+      module: "Challenge"
+      status: proved
+      note: "Every strongly Sperner finite subset of the permutation pattern poset is Sperner (k = 1 case)."
+    - source: "Corollary 1 (Sperner and strongly Sperner parts): Refutation of both parts of Question 9.5"
+      lean: "PatternPosetChallenge.mcnamara_steingrimsson_Q9_5_strongly_sperner_false"
+      module: "Challenge"
+      status: proved
+      note: "The explicit interval [213, 2574613] is neither Sperner nor strongly Sperner."
+    - source: "Proposition 2: Full rank profile of [213, 2574613]"
+      lean: "PatternPosetChallenge.interval7_rank_sizes"
+      module: "Challenge"
+      status: proved
+      note: "Exact rank sizes (1, 3, 7, 7, 1) on ranks 3..7 and 0 on all other ranks."
+    - source: "Theorem 3: Exact width of [213, 2574613]"
+      lean: "PatternPosetChallenge.interval7_width"
+      module: "Challenge"
+      status: proved
+      note: "Exact width w([213, 2574613]) = 8 via explicit 8-antichain and 8-chain cover."
+    - source: "Theorem 4: Complete classification of D(tau_k)"
+      lean: "PatternPosetChallenge.downset_tau_classify"
+      module: "Challenge"
+      status: proved
+      note: "Classifies every pattern pi <= tau_k (k >= 0) into P(x,y,z), Q(p,q), or D(l)."
+    - source: "Proposition 5: 3D box slice cardinality formula"
+      lean: "PatternPosetChallenge.boxSlice_card"
+      module: "Challenge"
+      status: proved
+      note: "|B_k(3k + 1 + t)| = 3k^2 + 5k + 2 - t^2 for all k >= 0 and 0 <= t <= k."
+    - source: "Proposition 6: Exact width of D(tau_k)"
+      lean: "PatternPosetChallenge.family_width"
+      module: "Challenge"
+      status: proved
+      note: "w(D(tau_k)) = 3k^2 + 9k + 5 for the named two-leader downset D(tau_k) (k >= 1)."
+    - source: "Proposition 7: Exact largest rank of D(tau_k)"
+      lean: "PatternPosetChallenge.family_largestRank"
+      module: "Challenge"
+      status: proved
+      note: "R(D(tau_k)) = 3k^2 + 8k + 5 for the named two-leader downset D(tau_k) (k >= 1)."
+    - source: "Theorem 8: Exact Sperner deficiency of named D(tau_k)"
+      lean: "PatternPosetChallenge.family_exact_deficiency"
+      module: "Challenge"
+      status: proved
+      note: "w(D(tau_k)) = R(D(tau_k)) + k for named D(tau_k) (k >= 1), neither Sperner nor strongly Sperner."
+    - source: "Theorem 8 (existential form): Principal downset family with exact deficiency k >= 1"
       lean: "PatternPosetChallenge.downset_exact_deficiency"
       module: "Challenge"
       status: proved
-      note: "For every k >= 1, a principal downset with width = largestRank + k."
+      note: "Backward-compatible v2 statement: for every k >= 1, a principal downset with width = largestRank + k."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

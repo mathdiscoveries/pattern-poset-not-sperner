@@ -6,7 +6,7 @@
     }
   ],
   "title": "Non-Sperner Intervals and Exact Deficiency Family in the Permutation Pattern Poset",
-  "description": "Unconditional Lean 4 + Mathlib formalization refuting McNamara and Steingrimsson's Question 9.5 (2015) via an explicit 19-element closed interval [213, 2574613] of largest rank size 7 and width 8, and proving that for every k >= 1 there exists a principal downset [empty, tau_k] whose width exceeds its largest rank size by exactly k. Companion write-up and dated prior-work searches (arXiv, CORE 2026-11-20, Google Scholar 2026-11-22, Zenodo, DataCite, HAL, OSF, and Elizalde-McNamara 2015 / Vatter 2026) are published at https://mathdiscoveries.org/results/pattern-poset-not-sperner; no prior non-Sperner interval of the classical pattern poset was found in those logged searches, while Pouzet-Rosenberg (1986), Burosch et al. (1990, 1996), and print monographs remain unread/unsearched. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
+  "description": "Companion paper, verification archive, and prior-work search logs: https://mathdiscoveries.org/results/pattern-poset-not-sperner. Unconditional Lean 4 + Mathlib formalization refuting both the Sperner and strongly Sperner parts of McNamara and Steingrimsson's Question 9.5 (2015) via the explicit 19-element closed interval [213, 2574613] of exact rank sizes (1, 3, 7, 7, 1) on ranks 3..7 (largest rank size 7) and exact width 8, classifying D(tau_k), proving the 3D box slice formula |B_k(3k+1+t)| = 3k^2 + 5k + 2 - t^2, and establishing exact width 3k^2 + 9k + 5, largest rank 3k^2 + 8k + 5, and exact Sperner deficiency k (neither Sperner nor strongly Sperner) for every k >= 1. Main results: 8 of 9 in pure-kernel Lean 4 (89%, all 8 compared in Palomar: Corollary 1, Propositions 2, 5, 6, 7, and Theorems 3, 4, 8, refuting both the Sperner and strongly Sperner parts of Question 9.5; 1 of 9 certificate-only, Proposition 9 exhaustive census of 2.97M intervals; 0 written-only; Conjecture 10 open and not counted). Abstract claims: 7 of 8 in pure-kernel Lean 4 (88%), 1 by certificate only. Dated prior-work searches (arXiv, CORE 2026-11-20, Google Scholar 2026-11-22, Zenodo, DataCite, HAL, OSF, and Elizalde-McNamara 2015 / Vatter 2026) found no prior non-Sperner interval of the classical pattern poset, while Pouzet-Rosenberg (1986), Burosch et al. (1990, 1996), and print monographs remain unread/unsearched. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -42,5 +42,5 @@
       "resource_type": "publication-preprint"
     }
   ],
-  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes."
+  "notes": "Unrefereed. Generated and checked by AI research agents built and directed by Tyler B. Hughes. No human mathematician has yet refereed the proof."
 }

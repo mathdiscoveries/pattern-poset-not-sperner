@@ -3,6 +3,15 @@
   "solution_module": "Solution",
   "theorem_names": [
     "PatternPosetChallenge.mcnamara_steingrimsson_Q9_5_false",
+    "PatternPosetChallenge.isStronglySperner_isSperner",
+    "PatternPosetChallenge.mcnamara_steingrimsson_Q9_5_strongly_sperner_false",
+    "PatternPosetChallenge.interval7_rank_sizes",
+    "PatternPosetChallenge.interval7_width",
+    "PatternPosetChallenge.downset_tau_classify",
+    "PatternPosetChallenge.boxSlice_card",
+    "PatternPosetChallenge.family_width",
+    "PatternPosetChallenge.family_largestRank",
+    "PatternPosetChallenge.family_exact_deficiency",
     "PatternPosetChallenge.downset_exact_deficiency"
   ],
   "definition_names": [],

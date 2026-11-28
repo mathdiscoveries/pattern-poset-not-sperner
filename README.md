@@ -1,4 +1,4 @@
-# Non-Sperner Intervals in the Permutation Pattern Poset
+# Non-Sperner Intervals and Exact Deficiency Family in the Permutation Pattern Poset
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24490759.svg)](https://doi.org/10.5281/zenodo.24490759)
 

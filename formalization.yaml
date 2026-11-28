@@ -62,6 +62,22 @@ sources:
       unsearched [to check]. AI research agents built and directed by Tyler B.
       Hughes generated and checked this work. No human mathematician has yet
       refereed the proof.
+  - title: "On the set of divisors of a number"
+    authors:
+      - "N. G. de Bruijn"
+      - "C. van Ebbenhorst Tengbergen"
+      - "D. Kruyswijk"
+    type: paper
+    location: "Nieuw Archief voor Wiskunde (2) 23 (1951), 191-193"
+    relationship: independently-proves
+    note: >-
+      Full text read (pp. 191-193, TU/e Version of Record, 2026-11-28):
+      Theorem 1 establishes the Sperner property for divisor lattices (finite
+      products of chains) and Theorem 2 constructs the symmetric chain
+      decomposition via nested L-shaped hooks (p. 192). PatternPoset/BoxChains.lean
+      independently proves the 3D box case [0,2k+1]^2 x [0,2k] by explicit
+      two-stage hook maps (boxId / boxRecon, 3k^2 + 5k + 2 chains), and
+      family_width (Proposition 6) uses this chain cover for its upper bound.
   - title: "On the topology of the permutation pattern poset"
     authors:
       - "Peter R. W. McNamara"
@@ -157,12 +173,12 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Explicit 19-element interval [213, 2574613] with largestRank 7 and width 8 (not Sperner)."
-    - source: "Strongly Sperner implies Sperner"
+    - source: "Remark after Corollary 1 (every strongly Sperner poset is Sperner)"
       lean: "PatternPosetChallenge.isStronglySperner_isSperner"
       module: "Challenge"
       status: proved
       note: "Every strongly Sperner finite subset of the permutation pattern poset is Sperner (k = 1 case)."
-    - source: "Corollary 1 (Sperner and strongly Sperner parts): Refutation of both parts of Question 9.5"
+    - source: "Corollary 1 and following remark (Sperner and strongly Sperner parts): Refutation of both parts of Question 9.5"
       lean: "PatternPosetChallenge.mcnamara_steingrimsson_Q9_5_strongly_sperner_false"
       module: "Challenge"
       status: proved

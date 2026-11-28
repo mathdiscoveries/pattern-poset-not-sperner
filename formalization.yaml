@@ -4,8 +4,6 @@ version: "v0.4"
 project:
   name: "Non-Sperner Intervals and Exact Deficiency Family in the Permutation Pattern Poset"
   description: >-
-    Companion paper, verification archive, and prior-work search logs:
-    https://mathdiscoveries.org/results/pattern-poset-not-sperner.
     Unconditional Lean 4 + Mathlib formalization refuting both the Sperner and
     strongly Sperner parts of McNamara and Steingrimsson's Question 9.5 (2015)
     via the 19-element closed interval [213, 2574613] (rank sizes (1, 3, 7, 7, 1),
@@ -17,7 +15,9 @@ project:
     1 certificate-only census, Proposition 9; Conjecture 10 open). Abstract
     claims: 7 of 8 in Lean 4 (88%), 1 by certificate only. AI research agents
     built and directed by Tyler B. Hughes generated and checked this work. No
-    human mathematician has yet refereed the proof.
+    human mathematician has yet refereed the proof. The companion paper and
+    verification archive are available at
+    https://mathdiscoveries.org/results/pattern-poset-not-sperner.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"

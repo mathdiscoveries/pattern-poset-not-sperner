@@ -335,6 +335,27 @@ private theorem isPatD_fromPP (l : ℕ) :
     IsPatD l (fromPP (PatternPoset.patD l)) :=
   ⟨rfl, fun _ => rfl⟩
 
+private theorem eq_fromPP_of_isPatP {x y z : ℕ} {π : Perm} (h : IsPatP x y z π) :
+    π = fromPP (PatternPoset.patP x y z) := by
+  rcases π with ⟨n, e⟩
+  rcases h with ⟨rfl, hval⟩
+  congr 1
+  exact Equiv.ext fun i => Fin.ext (hval i)
+
+private theorem eq_fromPP_of_isPatQ {p q : ℕ} {π : Perm} (h : IsPatQ p q π) :
+    π = fromPP (PatternPoset.patQ p q) := by
+  rcases π with ⟨n, e⟩
+  rcases h with ⟨rfl, hval⟩
+  congr 1
+  exact Equiv.ext fun i => Fin.ext (hval i)
+
+private theorem eq_fromPP_of_isPatD {l : ℕ} {π : Perm} (h : IsPatD l π) :
+    π = fromPP (PatternPoset.patD l) := by
+  rcases π with ⟨n, e⟩
+  rcases h with ⟨rfl, hval⟩
+  congr 1
+  exact Equiv.ext fun i => Fin.ext (hval i)
+
 private theorem isTau_fromPP (k : ℕ) :
     IsTau k (fromPP (PatternPoset.tau k)) :=
   isPatP_fromPP (2 * k + 1) (2 * k + 1) (2 * k)
@@ -407,7 +428,7 @@ theorem interval7_width :
 
 theorem downset_tau_classify (k : ℕ) :
     ∃ τ : Perm, IsTau k τ ∧
-      ∀ π : Perm, Contains π τ →
+      ∀ π : Perm, Contains π τ ↔
         (∃ x y z : ℕ, x ≤ 2 * k + 1 ∧ y ≤ 2 * k + 1 ∧ z ≤ 2 * k ∧ 1 ≤ x + y ∧
           IsPatP x y z π) ∨
         (∃ p q : ℕ, 1 ≤ p ∧
@@ -415,31 +436,34 @@ theorem downset_tau_classify (k : ℕ) :
           IsPatQ p q π) ∨
         (∃ l : ℕ, l ≤ 6 * k + 2 ∧ IsPatD l π) := by
   refine ⟨fromPP (PatternPoset.tau k), isTau_fromPP k, ?_⟩
-  intro π hπ
-  have hle : toPP π ≤ PatternPoset.tau k := (contains_iff (toPP π) (PatternPoset.tau k)).mp hπ
-  rcases PatternPoset.downset_tau_classify hle with
-    ⟨x, y, z, hx, hy, hz, hxy, heq⟩ | ⟨p, q, hp, hbounds, heq⟩ | ⟨l, hl, heq⟩
-  · left
-    refine ⟨x, y, z, hx, hy, hz, hxy, ?_⟩
-    have hpi : π = fromPP (PatternPoset.patP x y z) := by
-      have := congrArg fromPP heq
-      exact this
-    rw [hpi]
-    exact isPatP_fromPP x y z
-  · right; left
-    refine ⟨p, q, hp, hbounds, ?_⟩
-    have hpi : π = fromPP (PatternPoset.patQ p q) := by
-      have := congrArg fromPP heq
-      exact this
-    rw [hpi]
-    exact isPatQ_fromPP p q
-  · right; right
-    refine ⟨l, hl, ?_⟩
-    have hpi : π = fromPP (PatternPoset.patD l) := by
-      have := congrArg fromPP heq
-      exact this
-    rw [hpi]
-    exact isPatD_fromPP l
+  intro π
+  constructor
+  · intro hπ
+    have hle : toPP π ≤ PatternPoset.tau k := (contains_iff (toPP π) (PatternPoset.tau k)).mp hπ
+    rcases PatternPoset.downset_tau_classify hle with
+      ⟨x, y, z, hx, hy, hz, hxy, heq⟩ | ⟨p, q, hp, hbounds, heq⟩ | ⟨l, hl, heq⟩
+    · left
+      refine ⟨x, y, z, hx, hy, hz, hxy, ?_⟩
+      have hpi : π = fromPP (PatternPoset.patP x y z) := congrArg fromPP heq
+      rw [hpi]
+      exact isPatP_fromPP x y z
+    · right; left
+      refine ⟨p, q, hp, hbounds, ?_⟩
+      have hpi : π = fromPP (PatternPoset.patQ p q) := congrArg fromPP heq
+      rw [hpi]
+      exact isPatQ_fromPP p q
+    · right; right
+      refine ⟨l, hl, ?_⟩
+      have hpi : π = fromPP (PatternPoset.patD l) := congrArg fromPP heq
+      rw [hpi]
+      exact isPatD_fromPP l
+  · rintro (⟨x, y, z, hx, hy, hz, _, hpat⟩ | ⟨p, q, _, hbounds, hpat⟩ | ⟨l, hl, hpat⟩)
+    · rw [eq_fromPP_of_isPatP hpat]
+      exact (contains_iff _ _).mpr (PatternPoset.patP_le_tau hx hy hz)
+    · rw [eq_fromPP_of_isPatQ hpat]
+      exact (contains_iff _ _).mpr (PatternPoset.patQ_le_tau hbounds)
+    · rw [eq_fromPP_of_isPatD hpat]
+      exact (contains_iff _ _).mpr (PatternPoset.patD_le_tau hl)
 
 theorem boxSlice_card (k t : ℕ) (ht : t ≤ k) :
     (boxSlice k (3 * k + 1 + t)).card = 3 * k ^ 2 + 5 * k + 2 - t ^ 2 :=

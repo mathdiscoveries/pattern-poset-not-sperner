@@ -186,12 +186,13 @@ theorem interval7_width :
       width I = 8 := by
   sorry
 
-/-- Theorem 4: complete classification of every pattern `π ≤ τ_k` (`k ≥ 0`) into
-valley patterns `P(x, y, z)`, one-leader valley-free patterns `Q(p, q)`, and
-strictly decreasing patterns `D(l)`. -/
+/-- Theorem 4: complete bi-directional classification of the principal downset `D(τ_k)`
+(`k ≥ 0`): a pattern `π` satisfies `π ≤ τ_k` if and only if it belongs to the valley
+family `P(x, y, z)`, the one-leader valley-free family `Q(p, q)`, or the strictly
+decreasing family `D(l)` within the stated parameter bounds. -/
 theorem downset_tau_classify (k : ℕ) :
     ∃ τ : Perm, IsTau k τ ∧
-      ∀ π : Perm, Contains π τ →
+      ∀ π : Perm, Contains π τ ↔
         (∃ x y z : ℕ, x ≤ 2 * k + 1 ∧ y ≤ 2 * k + 1 ∧ z ≤ 2 * k ∧ 1 ≤ x + y ∧
           IsPatP x y z π) ∨
         (∃ p q : ℕ, 1 ≤ p ∧

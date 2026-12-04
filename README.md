@@ -23,3 +23,10 @@ lake build PatternPoset Challenge Solution PatternPoset.Verify
 lake env lean PatternPoset/Verify.lean
 lake comparator --paranoid --inadvisably-no-sandbox
 ```
+
+## Prior Work and Antecedents
+
+- **N. G. de Bruijn, C. van Ebbenhorst Tengbergen, and D. Kruyswijk**, *"On the set of divisors of a number"* (Nieuw Archief voor Wiskunde (2) 23 (1951), 191-193) — Full text read (pp. 191-193, TU/e Version of Record, 2026-11-28): Theorem 1 establishes the Sperner property for divisor lattices (finite products of chains) and Theorem 2 constructs the symmetric chain decomposition via nested L-shaped hooks (p. 192)....
+- **Peter R. W. McNamara and Einar Steingrimsson**, *"On the topology of the permutation pattern poset"* (`https://doi.org/10.1016/j.jcta.2015.02.009`) — Poses Question 9.5 asking whether every interval in the classical permutation pattern poset is Sperner, and if so, strongly Sperner.
+- **Sergi Elizalde and Peter R. W. McNamara**, *"The structure of the consecutive pattern poset"* (`https://arxiv.org/abs/1508.05963`) — Proves the consecutive pattern poset strongly Sperner while noting the classical pattern poset question remained open.
+- **Vincent Vatter**, *"An assortment of problems in permutation patterns: unimodality, equivalence, derangements, and sorting"* (`https://arxiv.org/abs/2602.16355`) — Recent 2026 problem list consulted in the prior-work check (related rank-unimodality conjecture for downsets).
